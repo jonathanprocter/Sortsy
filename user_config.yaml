@@ -1,0 +1,71 @@
+# ============================================================
+# Sortsy Configuration
+# ============================================================
+# Override only the settings you want to change.
+# All values shown below are the defaults.
+# ============================================================
+
+# --- Source directories to scan ---
+sources:
+  - ~/Downloads
+
+# --- Destination root for organized files ---
+destination: ~/Sorted
+
+# --- Organization mode ---
+# Options: category, extension, date, custom
+organize_by: category
+
+# --- Folder names per category ---
+category_folders:
+  Documents: Documents
+  Images: Images
+  Videos: Videos
+  Audio: Audio
+  Archives: Archives
+  Code: Code
+  Data: Data
+  Fonts: Fonts
+  Executables: Executables
+  Other: Other
+
+# --- Analysis depth ---
+# Options: none, basic, standard, deep
+analysis_depth: standard
+
+# --- Duplicate handling ---
+# Options: skip, rename, delete_oldest, delete_newest, move_to_duplicates, ask
+duplicate_strategy: move_to_duplicates
+
+# --- Naming template ---
+# Variables: {original}, {date}, {category}, {ext}, {width}, {height},
+#            {pages}, {duration}, {counter}
+naming_template: "{original}"
+
+# --- Date format for {date} variable and date-based folders ---
+date_format: "%Y-%m-%d"
+
+# --- Scanning limits ---
+max_depth: 5
+min_file_size: 0       # bytes; 0 = no minimum
+max_file_size: 0       # bytes; 0 = no maximum
+follow_symlinks: false
+
+# --- Exclude patterns (matched against file/directory names) ---
+exclude_patterns:
+  - ".*"
+  - __pycache__
+  - node_modules
+  - .git
+  - .DS_Store
+  - Thumbs.db
+
+# --- Type overrides ---
+# Map specific extensions to a category:
+#   type_overrides:
+#     .log: Documents
+#     .csv: Data
+type_overrides: {}
+
+# --- Behavior flags ---
+dry_run: false
